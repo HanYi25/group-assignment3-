@@ -1,0 +1,138 @@
+.discount-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.discount-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+    text-align: center;
+    position: relative;
+    transition: .3s;
+}
+
+.discount-card:hover {
+    transform: translateY(-10px);
+}
+
+.discount-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.discount-card h3 {
+    margin-bottom: 10px;
+}
+
+.discount-card h4 {
+    color: #1e90ff;
+    font-size: 1.4rem;
+    margin: 10px 0;
+}
+
+.package-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+}
+
+.package-badge.popular {
+    background: #e74c3c;
+}
+
+.package-badge.premium {
+    background: #9b59b6;
+}
+
+.package-badge.student {
+    background: #27ae60;
+}
+
+.rating {
+    color: gold;
+    margin: 8px 0;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 14px;
+}
+
+.save {
+    color: #1e90ff;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.special-offer {
+    background: #f8fbff;
+}
+
+.offer-box {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+    text-align: center;
+}
+
+.offer-box h1 {
+    font-size: 3.5rem;
+    color: #1e90ff;
+    margin-bottom: 15px;
+}
+
+.offer-box p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.terms-box {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+}
+
+.terms-box ul {
+    padding-left: 25px;
+}
+
+.terms-box li {
+    margin-bottom: 18px;
+    line-height: 1.8;
+    color: #555;
+    font-size: 16px;
+}
+
+@media (max-width: 520px) {
+    .discount-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-box,
+    .terms-box {
+        padding: 25px 20px;
+    }
+
+    .offer-box h1 {
+        font-size: 2.5rem;
+    }
+}

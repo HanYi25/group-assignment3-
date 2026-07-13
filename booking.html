@@ -1,0 +1,205 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking</title>
+    <link rel="stylesheet" href="asset/css/global.css">
+    <link rel="stylesheet" href="asset/css/booking.css">
+    <script src="asset/script.js"></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class='logo'>Uni<span>Rent</span></div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="about.html">About</a></li>
+
+            <li class="dropdown">
+                <a href="products.html">Our Products</a>
+
+                <div class="mega-menu">
+
+                    <div class="mega-column">
+                        <h4>Photography</h4>
+
+                        <a href="camera.html">Camera</a>
+                        <a href="drone.html">Drone</a>
+                        <a href="tripod.html">Tripod</a>
+                        <a href="microphone.html">Microphone</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4>Electronics</h4>
+
+                        <a href="phone.html">Phone</a>
+                        <a href="tablet.html">Tablet</a>
+                        <a href="laptop.html">Laptop</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li><a href="special_offer.html">Special Offers</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <div id="coze-chat-icon" class="coze-help-button">HELP</div>
+            </li>
+        </ul>
+    </nav>
+    <div class='page-banner'>Booking Form</div>
+
+    <section class="section">
+        <form class="booking-form" onsubmit="return submitForm()">
+            <h2 class="title">Rental Booking Form</h2>
+
+            <input type="text" id="fullName" placeholder="Full Name" required>
+            <input type="text" id="studentID" placeholder="Student ID" pattern="[0-9]+"
+                title="Only numbers are allowed." required>
+            <input type="tel" id="phoneNumber" placeholder="Phone Number" pattern="[0-9]+"
+                title="Please key in numbers only." required>
+            <small id="phoneError" class="input-error" style="display:none;">
+                Please key in numbers only, not alphabets.
+            </small>
+            <input type="email" id="studentEmail" placeholder="Student Email" required>
+
+
+            <label>Rental Category</label>
+            <select id="category" onchange="updateOptions()" required>
+
+                <option value="">Select Category</option>
+                <option value="camera">Camera</option>
+                <option value="drone">Drone</option>
+                <option value="tripod">Tripod</option>
+                <option value="microphone">Microphone</option>
+                <option value="phone">Phone</option>
+                <option value="tablet">Tablet</option>
+                <option value="laptop">Laptop</option>
+                <option value="package">Package</option>
+            </select>
+
+
+            <div id="modelContainer" style="display:none;">
+                <label>Item Model</label>
+
+                <select id="model" required>
+
+                </select>
+            </div>
+
+
+            <div id="colorContainer" style="display:none;">
+                <label>Preferred Colour</label>
+
+                <select id="color">
+
+                    <option value="">Select Colour</option>
+
+                    <option>White</option>
+                    <option>Black</option>
+                    <option>Silver</option>
+                    <option>Blue</option>
+                    <option>Red</option>
+
+                </select>
+            </div>
+
+
+            <label>Rental Date</label>
+            <input type="date" id="rentalDate" required>
+
+            <label>Return Date</label>
+            <input type="date" id="returnDate" required>
+
+            <textarea id="remarks" placeholder="Additional Remarks"></textarea>
+
+            <button type="submit">
+
+                Submit Booking via gmail
+
+            </button>
+        </form>
+
+        <div id="bookingPopup" class="booking-popup" style="display:none;">
+            <div class="booking-popup-box">
+                <p>Your booking email is ready in Gmail. After sending it, you will be contacted via WhatsApp.</p>
+                <button type="button" onclick="closeBookingPopup()">OK</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h2>UniRent</h2>
+                <p>Student rental service platform.</p>
+            </div>
+
+            <div>
+                <h3>Categories</h3>
+                <p>Photography<br>Electronics</p>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p>+60 12-345 6789</p>
+                <p>unirent@gmail.com</p>
+                <p>UniMAP, Perlis</p>
+            </div>
+
+            <div>
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <circle cx="17" cy="7" r="1.2"></circle>
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+                        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M14 3v11.2a4.2 4.2 0 1 1-4.2-4.2"></path>
+                            <path d="M14 6.5c1.4 2 3 3.1 5 3.2"></path>
+                        </svg>
+                        <span>TikTok</span>
+                    </a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v5h4v-5h3l1-4h-4V9c0-.6.4-1 1-1z"></path>
+                        </svg>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="https://wa.me/60123456789" target="_blank" rel="noopener" aria-label="WhatsApp">
+                        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 19l1.2-3.2A8 8 0 1 1 9 18.5L5 19z"></path>
+                            <path
+                                d="M9.5 8.5c.5 2 2 3.5 4 4l1.2-1.2 2 1c-.2 1.2-1 2.2-2.2 2.2-3.8-.1-6.9-3.2-7-7 0-1.2 1-2 2.2-2.2l1 2-1.2 1.2z">
+                            </path>
+                        </svg>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="coze-chat-box">
+        <div class="coze-chat-header">
+            <span>UniRent Helper AI (BETA)</span>
+            <span id="coze-close-btn">&times;</span>
+        </div>
+        <!-- link -->
+        <iframe src="https://www.coze.com/store/agent/7661678528358055941?bot_id=true"
+            class="coze-chat-iframe"></iframe>
+    </div>
+
+</body>
+
+</html>
